@@ -1504,6 +1504,1276 @@ html[data-rank="apex"] .celeb-btn.primary,
   padding:6px 12px;border-radius:100px;
 }
 
+/* ============================================
+   PAGE: PAGOS — wallet del vendedor
+   ============================================ */
+
+/* Hero principal */
+.pay-hero{
+  position:relative;
+  border-radius:20px;
+  padding:24px 22px;
+  margin-bottom:14px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--bg-card);
+}
+.pay-hero::before{
+  content:'';position:absolute;
+  inset:0;
+  background:var(--rank-bg);
+  opacity:0.6;
+}
+html[data-rank="apex"] .pay-hero::before{
+  opacity:0.85;
+  background-size:200% 200%;
+  animation:liquidFlow 7s ease-in-out infinite;
+}
+.pay-hero::after{
+  content:'';position:absolute;
+  inset:1px;
+  background:linear-gradient(180deg,rgba(0,0,0,0.42) 0%,rgba(0,0,0,0.92) 100%);
+  border-radius:19px;
+}
+.pay-hero > *{position:relative;z-index:1;}
+
+.ph-label{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--text-faint);
+  margin-bottom:8px;
+}
+.ph-amount{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:48px;
+  letter-spacing:-0.035em;line-height:0.95;
+  color:var(--text);
+  margin-bottom:8px;
+  font-variant-numeric:tabular-nums;
+}
+.ph-compare{
+  display:flex;align-items:center;gap:7px;
+  margin-bottom:18px;
+  font-size:11.5px;
+}
+.ph-arrow{font-weight:900;}
+.ph-arrow.up{color:var(--success);}
+.ph-arrow.down{color:var(--danger);}
+.ph-delta{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:800;
+  letter-spacing:-0.005em;
+}
+.ph-delta.up{color:var(--success);}
+.ph-delta.down{color:var(--danger);}
+.ph-vs{color:var(--text-muted);}
+
+/* Trayecto facturado→cobro */
+.ph-trail{
+  display:flex;flex-direction:column;gap:0;
+  background:rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:11px;
+  padding:4px 0;
+  margin-bottom:14px;
+}
+.ph-trail-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 13px;
+  font-size:12px;
+  border-bottom:1px dashed rgba(255,255,255,0.05);
+}
+.ph-trail-row:last-child{border-bottom:none;}
+.ph-trail-row.total{
+  background:rgba(255,255,255,0.04);
+  font-weight:700;
+}
+.ph-trail-label{
+  color:var(--text-muted);
+  display:flex;align-items:center;gap:6px;
+}
+.ph-trail-op{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;
+  color:var(--text-faint);
+  background:rgba(255,255,255,0.06);
+  padding:1px 5px;border-radius:4px;
+  letter-spacing:0.4px;
+}
+.ph-trail-value{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:700;
+  color:var(--text);
+  letter-spacing:-0.005em;
+  font-variant-numeric:tabular-nums;
+}
+.ph-trail-value.muted{color:var(--text-muted);font-weight:600;}
+.ph-trail-row.total .ph-trail-value{
+  color:var(--rank-color);
+  font-weight:900;
+  font-size:14px;
+}
+html[data-rank="apex"] .ph-trail-row.total .ph-trail-value{
+  background:var(--liquid);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* Proyector */
+.ph-projection{
+  padding:11px 13px;
+  background:rgba(159,241,255,0.06);
+  border:1px solid rgba(159,241,255,0.18);
+  border-radius:11px;
+  display:flex;align-items:flex-start;gap:9px;
+  font-size:11.5px;
+  color:var(--text);
+  line-height:1.4;
+}
+.ph-proj-icon{font-size:15px;flex-shrink:0;}
+.ph-proj-text strong{
+  color:var(--cyan);
+  font-weight:700;
+  font-family:'Hanken Grotesk',sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ============================================
+   PRÓXIMO RANGO — el gancho dopamínico
+   ============================================ */
+.next-rank-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 16px;
+  margin-bottom:14px;
+  position:relative;
+  overflow:hidden;
+}
+.next-rank-card.is-near{
+  border-color:var(--rank-color-soft);
+  background:linear-gradient(180deg,var(--rank-color-soft) 0%,var(--bg-card) 70%);
+}
+.nrc-top{
+  display:flex;align-items:center;gap:11px;
+  margin-bottom:11px;
+}
+.nrc-icon{
+  width:42px;height:42px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+}
+.nrc-icon.r-gold{background:rgba(255,103,53,0.14);border-color:rgba(255,103,53,0.4);}
+.nrc-icon.r-diamond{background:rgba(159,241,255,0.14);border-color:rgba(159,241,255,0.4);}
+.nrc-icon.r-apex{
+  background:linear-gradient(var(--bg-card),var(--bg-card)) padding-box,var(--liquid) border-box;
+  border:1px solid transparent;
+}
+.nrc-info{flex:1;min-width:0;}
+.nrc-label{
+  font-size:9.5px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--text-faint);
+  margin-bottom:2px;
+}
+.nrc-title{
+  font-size:13px;font-weight:600;
+  color:var(--text);line-height:1.3;
+}
+.nrc-title strong{color:var(--rank-color);font-weight:700;}
+html[data-rank="apex"] .nrc-title strong,
+html[data-rank="diamond"] .nrc-title strong{color:var(--cyan);}
+.nrc-comm-up{
+  text-align:right;flex-shrink:0;
+}
+.nrc-comm-from{
+  font-size:9px;font-weight:700;letter-spacing:0.4px;
+  color:var(--text-faint);
+  text-transform:uppercase;
+}
+.nrc-comm-to{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:18px;
+  letter-spacing:-0.02em;line-height:1;
+  color:var(--success);
+  margin-top:2px;
+}
+.nrc-progress-row{
+  display:flex;align-items:center;gap:9px;
+  margin-bottom:8px;
+}
+.nrc-progress-track{
+  flex:1;height:6px;
+  background:rgba(255,255,255,0.06);
+  border-radius:99px;
+  overflow:hidden;
+}
+.nrc-progress-fill{
+  height:100%;width:0%;
+  background:var(--rank-color);
+  border-radius:99px;
+  transition:width 1.4s cubic-bezier(0.16,1,0.3,1);
+  box-shadow:0 0 10px var(--rank-color-soft);
+}
+html[data-rank="apex"] .nrc-progress-fill{background:var(--liquid);}
+.nrc-progress-pct{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:700;
+  color:var(--rank-color);
+  min-width:38px;text-align:right;
+  letter-spacing:0.2px;
+}
+.nrc-detail{
+  font-size:11px;color:var(--text-muted);
+  line-height:1.4;
+  display:flex;justify-content:space-between;
+  gap:10px;
+}
+.nrc-detail strong{color:var(--text);font-weight:700;}
+.nrc-streak{
+  color:var(--orange);
+  font-weight:600;
+}
+
+/* Apex-locked variant */
+.nrc-apex-locked{
+  text-align:center;
+  padding:20px;
+}
+.nrc-apex-locked .nrc-title{
+  font-size:14px;
+  margin-bottom:6px;
+}
+.nrc-apex-locked .nrc-detail{
+  display:block;
+  text-align:center;
+  font-size:11px;
+}
+
+/* ============================================
+   HISTÓRICO — barras 6 meses
+   ============================================ */
+.pay-historic{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:14px;
+}
+.payh-header{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:14px;
+}
+.payh-title{
+  font-size:11px;font-weight:700;letter-spacing:0.3px;
+  color:var(--text);
+}
+.payh-best{
+  font-size:10px;color:var(--text-muted);
+}
+.payh-best strong{
+  color:var(--success);
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+}
+.payh-bars{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:6px;
+  align-items:end;
+  height:90px;
+  margin-bottom:8px;
+}
+.payh-bar-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  height:100%;justify-content:flex-end;
+}
+.payh-bar{
+  width:100%;
+  background:rgba(255,255,255,0.08);
+  border-radius:5px 5px 0 0;
+  position:relative;
+  transition:height 1.2s cubic-bezier(0.16,1,0.3,1);
+  min-height:4px;
+}
+.payh-bar.normal{background:var(--text-muted);opacity:0.5;}
+.payh-bar.best{
+  background:var(--success);
+  box-shadow:0 0 12px rgba(61,214,140,0.35);
+}
+.payh-bar.current{
+  background:var(--rank-color);
+  box-shadow:0 0 12px var(--rank-color-soft);
+}
+html[data-rank="apex"] .payh-bar.current{
+  background:var(--liquid);
+  background-size:200% 100%;
+  animation:liquidFlow 5s ease infinite;
+}
+.payh-bar-amt{
+  font-family:'JetBrains Mono',monospace;
+  font-size:8px;
+  color:var(--text-faint);
+  position:absolute;
+  bottom:calc(100% + 2px);
+  left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+}
+.payh-bar-month{
+  font-size:9px;font-weight:600;letter-spacing:0.3px;
+  color:var(--text-faint);
+  text-transform:uppercase;
+}
+.payh-bar-month.current{color:var(--rank-color);}
+.payh-narrative{
+  margin-top:10px;padding-top:10px;
+  border-top:1px solid var(--border);
+  font-size:11px;color:var(--text-muted);
+  text-align:center;
+  line-height:1.4;
+}
+.payh-narrative strong{color:var(--rank-color);font-weight:700;}
+
+/* ============================================
+   LIFETIME EARNINGS
+   ============================================ */
+.lifetime-earnings{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px 16px;
+  margin-bottom:14px;
+  position:relative;
+  overflow:hidden;
+}
+.lifetime-earnings::before{
+  content:'';position:absolute;
+  top:-30px;right:-30px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(61,214,140,0.14) 0%,transparent 70%);
+  z-index:0;
+}
+.lifetime-earnings > *{position:relative;z-index:1;}
+.le-row{
+  display:flex;align-items:center;gap:12px;
+}
+.le-icon{
+  font-size:28px;flex-shrink:0;
+  filter:drop-shadow(0 0 12px rgba(61,214,140,0.5));
+}
+.le-body{flex:1;min-width:0;}
+.le-label{
+  font-size:9.5px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--text-faint);
+  margin-bottom:3px;
+}
+.le-amount{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:24px;
+  color:var(--success);letter-spacing:-0.025em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.le-sub{
+  font-size:10px;color:var(--text-muted);
+  margin-top:4px;
+}
+
+/* ============================================
+   STRIKES & MULTAS
+   ============================================ */
+.fines-card{
+  display:flex;align-items:center;gap:13px;
+  padding:14px 16px;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin-bottom:8px;
+}
+.fines-card.clean{
+  border-color:rgba(61,214,140,0.25);
+  background:linear-gradient(180deg,rgba(61,214,140,0.05) 0%,var(--bg-card) 70%);
+}
+.fines-card.warn-state{
+  border-color:rgba(255,103,53,0.25);
+  background:linear-gradient(180deg,rgba(255,103,53,0.05) 0%,var(--bg-card) 70%);
+}
+.fc-icon{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;
+  flex-shrink:0;
+}
+.fc-icon.clean{
+  background:rgba(61,214,140,0.18);
+  border:1px solid rgba(61,214,140,0.4);
+  color:var(--success);
+}
+.fc-icon.warn{
+  background:rgba(255,103,53,0.18);
+  border:1px solid rgba(255,103,53,0.4);
+  color:var(--orange);
+}
+.fc-body{flex:1;min-width:0;}
+.fc-title{
+  font-size:13px;font-weight:700;
+  color:var(--text);line-height:1.2;
+  margin-bottom:3px;
+}
+.fc-sub{
+  font-size:10.5px;color:var(--text-muted);
+  line-height:1.4;
+}
+.fc-amount{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:20px;
+  letter-spacing:-0.02em;
+  flex-shrink:0;
+}
+.fc-amount.success{color:var(--success);}
+.fc-amount.warn{color:var(--orange);}
+
+/* Strike count chip */
+.strike-count-chip{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 13px;
+  background:rgba(255,103,53,0.06);
+  border:1px solid rgba(255,103,53,0.22);
+  border-radius:11px;
+  margin-bottom:18px;
+  font-size:11px;
+  color:var(--text);
+  line-height:1.4;
+}
+.scc-left{
+  display:flex;align-items:center;gap:9px;
+}
+.scc-icon{color:var(--warn);font-size:14px;flex-shrink:0;}
+.scc-text strong{color:var(--warn);font-weight:700;}
+.scc-pips{display:flex;gap:4px;}
+.scc-pip{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.14);
+}
+.scc-pip.active{
+  background:var(--orange);
+  box-shadow:0 0 6px var(--orange);
+}
+
+/* ============================================
+   PAY METHODS (re-uso del modo líder)
+   ============================================ */
+.pay-methods{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+  margin-bottom:8px;
+}
+.pm-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+}
+.pm-row:last-child{border-bottom:none;}
+.pm-name{
+  font-size:12.5px;
+  color:var(--text);
+  font-weight:500;
+}
+.pm-delta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.3px;
+  padding:3px 10px;
+  border-radius:99px;
+}
+.pm-delta.neutral{
+  color:var(--text-faint);
+  background:transparent;
+}
+.pm-row.positive .pm-delta{
+  color:var(--success);
+  background:rgba(61,214,140,0.12);
+}
+.pm-row.negative .pm-delta{
+  color:var(--danger);
+  background:rgba(255,59,71,0.12);
+}
+
+/* ============================================
+   SECTION TITLES (re-uso si no existen)
+   ============================================ */
+.section-title-pay{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin:18px 0 10px;
+  font-size:12px;
+  letter-spacing:0.3px;
+}
+.section-title-pay-main{
+  font-weight:700;color:var(--text);
+  display:flex;align-items:center;gap:6px;
+}
+.section-title-pay-main .sparkle{color:var(--rank-color);font-size:10px;}
+html[data-rank="apex"] .section-title-pay-main .sparkle{color:var(--magenta);}
+.section-title-pay-count{
+  font-size:10px;color:var(--text-faint);
+  font-weight:500;
+}
+
+/* ============================================
+   PAGE: METAS — ambición pura
+   ============================================ */
+
+/* Hero meta del mes */
+.metas-hero{
+  position:relative;
+  border-radius:20px;
+  padding:24px 22px;
+  margin-bottom:14px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--bg-card);
+}
+.metas-hero::before{
+  content:'';position:absolute;
+  inset:0;
+  background:var(--rank-bg);
+  opacity:0.6;
+}
+html[data-rank="apex"] .metas-hero::before{
+  opacity:0.85;
+  background-size:200% 200%;
+  animation:liquidFlow 7s ease-in-out infinite;
+}
+.metas-hero::after{
+  content:'';position:absolute;
+  inset:1px;
+  background:linear-gradient(180deg,rgba(0,0,0,0.42) 0%,rgba(0,0,0,0.92) 100%);
+  border-radius:19px;
+}
+.metas-hero > *{position:relative;z-index:1;}
+
+.mh-top-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;
+}
+.mh-top-label{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--text-faint);
+}
+.mh-edit-btn{
+  font-size:10px;font-weight:600;letter-spacing:0.5px;
+  padding:5px 10px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border);
+  border-radius:99px;
+  color:var(--text-muted);
+  cursor:pointer;
+  transition:all 0.15s ease;
+}
+.mh-edit-btn:hover{
+  background:var(--bg-card-hover);
+  color:var(--text);
+}
+
+.mh-amounts{
+  display:flex;align-items:baseline;gap:10px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.mh-current-val{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:46px;
+  letter-spacing:-0.035em;line-height:0.95;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.mh-target-val{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:600;font-size:18px;
+  color:var(--text-muted);
+  letter-spacing:-0.01em;
+}
+.mh-target-val::before{content:'/ ';color:var(--text-faint);font-weight:300;}
+
+.mh-track{
+  position:relative;
+  height:12px;
+  background:rgba(255,255,255,0.07);
+  border-radius:99px;
+  overflow:visible;
+  margin-bottom:14px;
+}
+.mh-bar{
+  position:relative;
+  height:100%;width:0%;
+  background:var(--rank-color);
+  border-radius:99px;
+  transition:width 1.6s cubic-bezier(0.16,1,0.3,1);
+  box-shadow:0 0 16px var(--rank-color-soft);
+  overflow:hidden;
+}
+.mh-bar::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.4) 50%,
+    transparent 100%);
+  background-size:200% 100%;
+  animation:shimmer 2.4s ease-in-out infinite;
+}
+@keyframes shimmer{
+  0%{background-position:-100% 0;}
+  100%{background-position:200% 0;}
+}
+html[data-rank="apex"] .mh-bar{
+  background:var(--liquid);
+  background-size:200% 100%;
+  animation:liquidFlow 4s ease infinite;
+}
+
+.mh-strip{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin-bottom:16px;
+}
+.mh-chip{
+  padding:10px 11px;
+  background:rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  display:flex;flex-direction:column;gap:3px;
+}
+.mh-chip-label{
+  font-size:8.5px;font-weight:700;letter-spacing:0.8px;
+  text-transform:uppercase;color:var(--text-faint);
+}
+.mh-chip-value{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:800;font-size:14px;
+  letter-spacing:-0.01em;
+  color:var(--text);line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+.mh-chip-value.accent{color:var(--rank-color);}
+.mh-chip.proj{
+  border-color:var(--rank-color-soft);
+  background:linear-gradient(180deg,var(--rank-color-soft) 0%,rgba(0,0,0,0.4) 70%);
+}
+.mh-chip-value.projection{
+  background:linear-gradient(90deg,var(--rank-color) 0%,#fff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+html[data-rank="apex"] .mh-chip-value.projection{
+  background:var(--liquid);
+  background-size:200% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:liquidFlow 6s ease infinite;
+}
+
+.mh-narrative{
+  padding:12px 14px;
+  background:rgba(255,255,255,0.04);
+  border:1px dashed rgba(255,255,255,0.16);
+  border-radius:12px;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.mh-narrative .mn-emoji{font-size:18px;flex-shrink:0;line-height:1.2;}
+.mh-narrative-text{
+  font-size:12px;color:var(--text);line-height:1.42;
+}
+.mh-narrative-text strong{color:var(--rank-color);font-weight:700;}
+
+/* ============================================
+   PASS NEXT — pasar al próximo vendedor
+   ============================================ */
+.pass-next{
+  position:relative;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+.pass-next.is-near{
+  border-color:var(--rank-color-soft);
+  background:linear-gradient(180deg,var(--rank-color-soft) 0%,var(--bg-card) 70%);
+}
+.pn-label-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:13px;
+}
+.pn-label{
+  font-size:10px;font-weight:800;letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  display:flex;align-items:center;gap:6px;
+}
+.pn-label .pn-emoji{font-size:13px;}
+.pn-label.team .pn-emoji{filter:hue-rotate(0deg);}
+.pn-position{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;
+  color:var(--text-faint);
+  letter-spacing:0.3px;
+}
+
+/* La carrera: vos vs el próximo */
+.pn-race{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:14px;
+}
+.pn-card{
+  flex:1;
+  padding:11px 12px;
+  background:rgba(0,0,0,0.3);
+  border:1px solid var(--border);
+  border-radius:11px;
+  text-align:center;
+  position:relative;
+  min-width:0;
+}
+.pn-card.you{
+  border-color:var(--rank-color);
+  background:var(--rank-color-soft);
+  box-shadow:0 0 12px var(--rank-color-soft);
+}
+html[data-rank="apex"] .pn-card.you{
+  border:1px solid transparent;
+  background:
+    linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)) padding-box,
+    var(--liquid) border-box;
+}
+.pn-card-tag{
+  display:inline-block;
+  font-size:8.5px;font-weight:800;letter-spacing:0.5px;
+  padding:2px 7px;
+  background:rgba(255,255,255,0.08);
+  border-radius:99px;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  margin-bottom:7px;
+}
+.pn-card.you .pn-card-tag{
+  background:var(--rank-color);
+  color:#000;
+  font-weight:900;
+}
+html[data-rank="apex"] .pn-card.you .pn-card-tag{
+  background:var(--liquid);
+  color:#fff;
+}
+.pn-card-name{
+  font-size:11.5px;font-weight:600;
+  color:var(--text);
+  line-height:1.2;
+  margin-bottom:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pn-card-rank{
+  font-size:9px;color:var(--text-faint);
+  margin-bottom:6px;
+  text-transform:uppercase;
+  letter-spacing:0.4px;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+}
+.pn-card-amt{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:18px;
+  color:var(--text);
+  letter-spacing:-0.02em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.pn-card.you .pn-card-amt{color:var(--rank-color);}
+html[data-rank="apex"] .pn-card.you .pn-card-amt{
+  background:var(--liquid);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.pn-vs{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:16px;
+  color:var(--text-faint);
+  letter-spacing:-0.02em;
+  flex-shrink:0;
+}
+
+.pn-gap{
+  display:flex;align-items:center;gap:9px;
+  padding:10px 12px;
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:11.5px;
+  color:var(--text);
+}
+.pn-gap.win{
+  background:rgba(61,214,140,0.08);
+  border-color:rgba(61,214,140,0.3);
+  color:var(--success);
+}
+.pn-gap-icon{font-size:14px;flex-shrink:0;}
+.pn-gap-text strong{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:800;
+  color:var(--rank-color);
+  font-variant-numeric:tabular-nums;
+}
+.pn-gap.win .pn-gap-text strong{color:var(--success);}
+html[data-rank="apex"] .pn-gap-text strong{
+  background:var(--liquid);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* ============================================
+   HITOS PERSONALES PENDIENTES
+   ============================================ */
+.hito-list{
+  display:flex;flex-direction:column;gap:9px;
+  margin-bottom:14px;
+}
+.hito-item{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px;
+}
+.hito-item.is-near{
+  border-color:rgba(61,214,140,0.32);
+  background:linear-gradient(180deg,rgba(61,214,140,0.05) 0%,var(--bg-card) 70%);
+}
+.hito-item.unlocked{
+  border-color:rgba(61,214,140,0.45);
+  background:rgba(61,214,140,0.06);
+}
+.hito-row{
+  display:flex;align-items:center;gap:11px;
+  margin-bottom:10px;
+}
+.hito-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;
+  flex-shrink:0;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+}
+.hito-item.is-near .hito-icon{
+  background:rgba(61,214,140,0.14);
+  border-color:rgba(61,214,140,0.4);
+  animation:hitoBounce 2s ease-in-out infinite;
+}
+.hito-item.unlocked .hito-icon{
+  background:rgba(61,214,140,0.18);
+  border-color:rgba(61,214,140,0.5);
+}
+@keyframes hitoBounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-2px);}
+}
+.hito-info{flex:1;min-width:0;}
+.hito-target{
+  font-size:9.5px;font-weight:700;letter-spacing:0.7px;
+  text-transform:uppercase;color:var(--text-faint);
+  margin-bottom:2px;
+}
+.hito-title{
+  font-size:13px;font-weight:700;
+  color:var(--text);line-height:1.25;
+  font-family:'Hanken Grotesk',sans-serif;
+  letter-spacing:-0.005em;
+}
+.hito-status{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;font-weight:700;
+  padding:3px 8px;
+  background:rgba(255,255,255,0.06);
+  border-radius:99px;
+  color:var(--text-muted);
+  flex-shrink:0;
+  letter-spacing:0.2px;
+}
+.hito-item.is-near .hito-status{
+  background:var(--success);
+  color:#000;
+  font-weight:800;
+}
+.hito-item.unlocked .hito-status{
+  background:rgba(61,214,140,0.2);
+  color:var(--success);
+}
+
+/* Rewards block */
+.hito-rewards{
+  margin-bottom:11px;
+  padding:10px 12px;
+  background:rgba(0,0,0,0.3);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:10px;
+}
+.hito-rewards-label{
+  font-size:8.5px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--text-faint);
+  margin-bottom:7px;
+}
+.hito-reward-row{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:11.5px;
+  color:var(--text);
+  line-height:1.4;
+  padding:3px 0;
+}
+.hito-reward-row + .hito-reward-row{
+  border-top:1px dashed rgba(255,255,255,0.05);
+  padding-top:7px;
+  margin-top:4px;
+}
+.hito-reward-icon{
+  font-size:13px;flex-shrink:0;line-height:1.3;
+}
+.hito-reward-text{flex:1;min-width:0;}
+.hito-reward-text strong{
+  font-weight:700;
+  color:var(--rank-color);
+  font-family:'Hanken Grotesk',sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.hito-reward-text strong.success{color:var(--success);}
+.hito-reward-text strong.cyan{color:var(--cyan);}
+html[data-rank="apex"] .hito-reward-text strong{
+  background:var(--liquid);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hito-reward-rarity{
+  display:inline-block;
+  font-size:8.5px;font-weight:800;letter-spacing:0.4px;
+  padding:1px 6px;border-radius:4px;
+  text-transform:uppercase;
+  margin-left:4px;
+}
+.hito-reward-rarity.r-common{background:rgba(166,166,166,0.18);color:var(--grey-2);}
+.hito-reward-rarity.r-rare{background:rgba(159,241,255,0.18);color:var(--cyan);}
+.hito-reward-rarity.r-epic{background:rgba(230,123,247,0.18);color:var(--magenta);}
+.hito-reward-rarity.r-legendary{
+  background:linear-gradient(110deg,rgba(255,103,53,0.2) 0%,rgba(230,123,247,0.2) 50%,rgba(159,241,255,0.2) 100%);
+  color:var(--orange);
+}
+
+.hito-progress{
+  height:5px;
+  background:rgba(255,255,255,0.06);
+  border-radius:99px;
+  overflow:hidden;
+}
+.hito-progress-fill{
+  height:100%;width:0%;
+  background:var(--rank-color);
+  border-radius:99px;
+  transition:width 1.4s cubic-bezier(0.16,1,0.3,1);
+}
+.hito-item.is-near .hito-progress-fill,
+.hito-item.unlocked .hito-progress-fill{
+  background:var(--success);
+  box-shadow:0 0 8px rgba(61,214,140,0.3);
+}
+.hito-progress-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:6px;
+  font-size:10.5px;
+  color:var(--text-muted);
+  letter-spacing:0.1px;
+}
+.hito-progress-bottom strong{
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+}
+
+/* ============================================
+   MODAL: EDITAR META DEL MES (vendedor)
+   ============================================ */
+.em-backdrop{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;
+  transition:opacity 0.3s ease;
+  z-index:200;
+}
+.em-backdrop.open{opacity:1;pointer-events:auto;}
+
+.em-sheet{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:var(--bg-elevated);
+  border-radius:24px 24px 0 0;
+  border:1px solid var(--border);
+  border-bottom:none;
+  max-height:90vh;
+  z-index:210;
+  transform:translateY(100%);
+  transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  overflow-y:auto;
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+.em-sheet.open{transform:translateY(0);}
+
+.em-handle{
+  width:40px;height:4px;
+  background:rgba(255,255,255,0.18);
+  border-radius:99px;
+  margin:10px auto 0;
+}
+
+.em-content{
+  padding:18px 22px 26px;
+}
+
+.em-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:18px;
+}
+.em-title{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:800;font-size:18px;
+  letter-spacing:-0.015em;
+  color:var(--text);
+}
+.em-target-context{
+  font-size:11px;color:var(--text-muted);
+  margin-top:2px;
+}
+.em-close{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,0.06);
+  color:var(--text);
+  border:none;
+  font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.em-close:hover{background:rgba(255,255,255,0.12);}
+
+.em-section-label{
+  font-size:9.5px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--text-faint);
+  margin-bottom:9px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.em-current-pill{
+  padding:3px 9px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:99px;
+  font-size:9.5px;font-weight:600;
+  color:var(--text-muted);
+  letter-spacing:0.3px;
+  text-transform:none;
+}
+
+.em-amount-wrap{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px 20px 16px;
+  margin-bottom:18px;
+}
+.em-amount-input{
+  width:100%;
+  background:transparent;
+  border:none;outline:none;
+  color:var(--text);
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:36px;
+  letter-spacing:-0.03em;line-height:1;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+  margin-bottom:14px;
+  padding:0;
+}
+.em-quick-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+}
+.em-quick-btn{
+  padding:7px 4px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;
+  cursor:pointer;
+  transition:all 0.15s ease;
+  letter-spacing:0.3px;
+}
+.em-quick-btn:hover{
+  background:var(--bg-card-hover);
+  border-color:var(--border-strong);
+}
+.em-quick-btn.minus{color:var(--text-muted);}
+.em-quick-btn.plus{
+  color:var(--rank-color);
+  border-color:var(--rank-color-soft);
+}
+html[data-rank="apex"] .em-quick-btn.plus{
+  border-color:rgba(230,123,247,0.3);
+  color:var(--magenta);
+}
+
+.em-thresholds{
+  display:flex;flex-direction:column;gap:6px;
+  margin-bottom:18px;
+}
+.em-thresh-row{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  cursor:pointer;
+  transition:all 0.15s ease;
+}
+.em-thresh-row:hover{background:var(--bg-card-hover);}
+.em-thresh-row.is-target{
+  border-color:var(--rank-color);
+  background:var(--rank-color-soft);
+}
+html[data-rank="apex"] .em-thresh-row.is-target{
+  border:1px solid transparent;
+  background:
+    linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)) padding-box,
+    var(--liquid) border-box;
+}
+.em-thresh-icon{font-size:16px;flex-shrink:0;}
+.em-thresh-info{flex:1;min-width:0;}
+.em-thresh-name{
+  font-size:11.5px;font-weight:700;
+  color:var(--text);line-height:1.2;
+}
+.em-thresh-meta{
+  font-size:10px;color:var(--text-muted);
+  margin-top:2px;
+}
+.em-thresh-amt{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;
+  color:var(--text);
+}
+.em-thresh-row.is-target .em-thresh-amt{color:var(--rank-color);}
+
+.em-preview{
+  padding:14px;
+  background:rgba(255,255,255,0.03);
+  border:1px dashed rgba(255,255,255,0.18);
+  border-radius:12px;
+  margin-bottom:14px;
+}
+.em-preview-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11.5px;
+  margin-bottom:6px;
+}
+.em-preview-row:last-child{margin-bottom:0;}
+.em-preview-label{color:var(--text-muted);}
+.em-preview-value{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  color:var(--text);
+}
+.em-preview-value.accent{color:var(--rank-color);}
+
+.em-buttons{
+  display:flex;gap:10px;
+  padding-top:6px;
+}
+.em-btn{
+  flex:1;
+  padding:13px;
+  border:none;
+  border-radius:99px;
+  font-family:inherit;
+  font-size:13px;font-weight:700;
+  letter-spacing:0.2px;
+  cursor:pointer;
+  transition:all 0.15s ease;
+}
+.em-btn.cancel{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text-muted);
+}
+.em-btn.confirm{
+  background:var(--rank-color);
+  color:#000;
+}
+html[data-rank="apex"] .em-btn.confirm{
+  background:var(--liquid);
+  background-size:200% 200%;
+  color:#fff;
+  animation:liquidFlow 4s ease infinite;
+}
+
+/* ============================================
+   STREAK
+   ============================================ */
+.streak-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px 16px;
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:13px;
+  position:relative;
+  overflow:hidden;
+}
+.streak-card::before{
+  content:'';position:absolute;
+  top:-30px;right:-30px;
+  width:100px;height:100px;
+  background:radial-gradient(circle,rgba(255,103,53,0.18) 0%,transparent 70%);
+  z-index:0;
+}
+.streak-card > *{position:relative;z-index:1;}
+.streak-flame{
+  font-size:32px;
+  filter:drop-shadow(0 0 12px rgba(255,103,53,0.5));
+}
+.streak-body{flex:1;min-width:0;}
+.streak-label{
+  font-size:9.5px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--text-faint);
+  margin-bottom:3px;
+}
+.streak-value{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:900;font-size:22px;
+  color:var(--text);
+  letter-spacing:-0.025em;line-height:1;
+}
+.streak-value strong{color:var(--orange);}
+.streak-sub{
+  font-size:10px;color:var(--text-muted);
+  margin-top:3px;
+}
+
 </style>
 </head>
 <body>
@@ -1798,21 +3068,294 @@ html[data-rank="apex"] .celeb-btn.primary,
 
 <main id="page-metas" class="page">
   <h1 class="page-title">Metas <span class="sparkle">✦</span></h1>
-  <div class="placeholder">
-    <div class="placeholder-icon">🎯</div>
-    <div class="placeholder-title">Brief separado</div>
-    <div class="placeholder-text">El panel de metas con jerarquía mensual/semanal está listado como punto 4 del feedback general — fuera del alcance de este prototipo.</div>
+  <p class="page-sub" id="metasSub">Tu mes · ambición y rankings</p>
+
+  <!-- HERO META DEL MES -->
+  <div class="metas-hero" id="metasHero">
+    <div class="mh-top-row">
+      <span class="mh-top-label">Tu meta del mes</span>
+      <button class="mh-edit-btn" onclick="openEditMeta()">⚙ Editar</button>
+    </div>
+    <div class="mh-amounts">
+      <span class="mh-current-val" id="metaCurrentVal">$0</span>
+      <span class="mh-target-val" id="metaTargetVal">$3.000</span>
+    </div>
+    <div class="mh-track">
+      <div class="mh-bar" id="metaBar"></div>
+    </div>
+    <div class="mh-strip">
+      <div class="mh-chip">
+        <span class="mh-chip-label">⏳ Tiempo</span>
+        <span class="mh-chip-value" id="metaTime">18 días</span>
+      </div>
+      <div class="mh-chip">
+        <span class="mh-chip-label">📈 Diario nec.</span>
+        <span class="mh-chip-value accent" id="metaDailyNeed">$64</span>
+      </div>
+      <div class="mh-chip proj">
+        <span class="mh-chip-label">🔮 Proyección</span>
+        <span class="mh-chip-value projection" id="metaProjection">$4.6k</span>
+      </div>
+    </div>
+    <div class="mh-narrative">
+      <span class="mn-emoji" id="metaEmoji">📈</span>
+      <span class="mh-narrative-text" id="metaNarrative">
+        <strong>Buen ritmo</strong> · si seguís así cerrás en $4.6k, superando la meta.
+      </span>
+    </div>
+  </div>
+
+  <!-- PASA AL PRÓXIMO — TU EQUIPO -->
+  <h3 class="section-title-pay">
+    <span class="section-title-pay-main"><span class="sparkle">✦</span> Pasá al próximo · tu equipo</span>
+  </h3>
+  <div class="pass-next" id="passNextTeam">
+    <!-- generado por JS -->
+  </div>
+
+  <!-- PASA AL PRÓXIMO — RANKING BBI -->
+  <h3 class="section-title-pay">
+    <span class="section-title-pay-main"><span class="sparkle">✦</span> Subí en BBI · ranking global</span>
+  </h3>
+  <div class="pass-next" id="passNextBBI">
+    <!-- generado por JS -->
+  </div>
+
+  <!-- HITOS PERSONALES -->
+  <h3 class="section-title-pay">
+    <span class="section-title-pay-main"><span class="sparkle">✦</span> Hitos del mes</span>
+    <span class="section-title-pay-count">primera vez</span>
+  </h3>
+  <div class="hito-list" id="hitoList">
+    <!-- generado por JS -->
+  </div>
+
+  <!-- STREAK -->
+  <div class="streak-card">
+    <div class="streak-flame">🔥</div>
+    <div class="streak-body">
+      <div class="streak-label">Racha activa</div>
+      <div class="streak-value" id="streakValue"><strong>6</strong> días con venta</div>
+      <div class="streak-sub" id="streakSub">Tu mejor racha: 14 días (marzo)</div>
+    </div>
   </div>
 </main>
 
 <main id="page-pagos" class="page">
   <h1 class="page-title">Pagos <span class="sparkle">✦</span></h1>
-  <div class="placeholder">
-    <div class="placeholder-icon">💳</div>
-    <div class="placeholder-title">Sección existente</div>
-    <div class="placeholder-text">El sistema de alertas de pagos pendientes es punto 3 del feedback general — fuera del alcance de este prototipo.</div>
+  <p class="page-sub" id="paySub">Tu plata · Mayo 2026</p>
+
+  <!-- HERO PRINCIPAL -->
+  <div class="pay-hero" id="payHero">
+    <div class="ph-label">Vas a cobrar este mes</div>
+    <div class="ph-amount" id="phAmount">$0</div>
+    <div class="ph-compare">
+      <span class="ph-arrow up" id="phArrow">↑</span>
+      <span class="ph-delta up" id="phDelta">$57</span>
+      <span class="ph-vs" id="phVs">vs abril ($405)</span>
+    </div>
+
+    <!-- Trayecto facturado → cobro -->
+    <div class="ph-trail">
+      <div class="ph-trail-row">
+        <span class="ph-trail-label">Facturado bruto · <span id="phVentasCount">9 ventas</span></span>
+        <span class="ph-trail-value muted" id="phFacturado">$1.847</span>
+      </div>
+      <div class="ph-trail-row">
+        <span class="ph-trail-label">
+          Facturado neto <span class="ph-trail-op" id="phAjusteOp">post medios</span>
+        </span>
+        <span class="ph-trail-value muted" id="phNeto">$1.847</span>
+      </div>
+      <div class="ph-trail-row">
+        <span class="ph-trail-label">
+          Tu comisión <span class="ph-trail-op" id="phRangoOp">Gold · 25%</span>
+        </span>
+        <span class="ph-trail-value muted" id="phComision">$0</span>
+      </div>
+      <div class="ph-trail-row">
+        <span class="ph-trail-label">− Multas pendientes</span>
+        <span class="ph-trail-value muted" id="phMultas">$0</span>
+      </div>
+      <div class="ph-trail-row">
+        <span class="ph-trail-label">− Deuda pendiente <span class="ph-trail-op">cancelaciones / reembolsos</span></span>
+        <span class="ph-trail-value muted" id="phDeuda">$0</span>
+      </div>
+      <div class="ph-trail-row total">
+        <span class="ph-trail-label">= Cobro estimado</span>
+        <span class="ph-trail-value" id="phTotal">$0</span>
+      </div>
+    </div>
+
+    <!-- Proyector -->
+    <div class="ph-projection" id="phProjection">
+      <span class="ph-proj-icon">🔮</span>
+      <span class="ph-proj-text" id="phProjText">
+        Si seguís este ritmo cerrás el mes facturando <strong>$4.617</strong> · cobrarías <strong>$1.154</strong>
+      </span>
+    </div>
+  </div>
+
+  <!-- PRÓXIMO RANGO — el gancho dopamínico -->
+  <h3 class="section-title-pay">
+    <span class="section-title-pay-main"><span class="sparkle">✦</span> Próximo nivel</span>
+  </h3>
+  <div class="next-rank-card" id="nextRankCard">
+    <!-- generado por JS según rango actual -->
+  </div>
+
+  <!-- HISTÓRICO -->
+  <h3 class="section-title-pay">
+    <span class="section-title-pay-main"><span class="sparkle">✦</span> Histórico de cobros · 6 meses</span>
+  </h3>
+  <div class="pay-historic">
+    <div class="payh-header">
+      <span class="payh-title">Cobros mensuales</span>
+      <span class="payh-best" id="payhBest">Mejor: <strong>$520</strong> (mar)</span>
+    </div>
+    <div class="payh-bars" id="payhBars">
+      <!-- generado por JS -->
+    </div>
+    <div class="payh-narrative" id="payhNarrative">
+      Llevás <strong>3 meses consecutivos</strong> en Gold · acercándote a Diamond
+    </div>
+  </div>
+
+  <!-- LIFETIME EARNINGS -->
+  <div class="lifetime-earnings">
+    <div class="le-row">
+      <div class="le-icon">💰</div>
+      <div class="le-body">
+        <div class="le-label">Lo que cobraste · lifetime BBI</div>
+        <div class="le-amount" id="lifetimeAmt">$6.095</div>
+        <div class="le-sub" id="lifetimeSub">Sobre $24.380 facturados desde tu primera venta</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRIKES & MULTAS -->
+  <h3 class="section-title-pay">
+    <span class="section-title-pay-main"><span class="sparkle">✦</span> Multas a tu cargo</span>
+  </h3>
+  <div class="fines-card clean" id="finesCard">
+    <div class="fc-icon clean">✓</div>
+    <div class="fc-body">
+      <div class="fc-title">Sin multas pendientes</div>
+      <div class="fc-sub">Las multas se generan al 4to strike del mes</div>
+    </div>
+    <div class="fc-amount success">$0</div>
+  </div>
+  <div class="strike-count-chip" id="strikeChip">
+    <div class="scc-left">
+      <span class="scc-icon">⚠</span>
+      <span class="scc-text" id="strikeText">Tenés <strong>1 strike</strong> este mes · al 4to genera multa automática</span>
+    </div>
+    <div class="scc-pips" id="strikePips">
+      <!-- generado por JS -->
+    </div>
+  </div>
+
+  <!-- MEDIOS DE PAGO -->
+  <h3 class="section-title-pay">
+    <span class="section-title-pay-main"><span class="sparkle">✦</span> Medios de pago</span>
+    <span class="section-title-pay-count">impacto en tu comisión</span>
+  </h3>
+  <div class="pay-methods">
+    <div class="pm-row positive">
+      <span class="pm-name">Criptomonedas</span>
+      <span class="pm-delta">+3%</span>
+    </div>
+    <div class="pm-row">
+      <span class="pm-name">CashApp</span>
+      <span class="pm-delta neutral">—</span>
+    </div>
+    <div class="pm-row">
+      <span class="pm-name">Mercado Pago</span>
+      <span class="pm-delta neutral">—</span>
+    </div>
+    <div class="pm-row">
+      <span class="pm-name">Payoneer</span>
+      <span class="pm-delta neutral">—</span>
+    </div>
+    <div class="pm-row">
+      <span class="pm-name">Transferencia bancaria</span>
+      <span class="pm-delta neutral">—</span>
+    </div>
+    <div class="pm-row">
+      <span class="pm-name">Venmo</span>
+      <span class="pm-delta neutral">—</span>
+    </div>
+    <div class="pm-row">
+      <span class="pm-name">Western Union</span>
+      <span class="pm-delta neutral">—</span>
+    </div>
+    <div class="pm-row negative">
+      <span class="pm-name">Tarjeta de crédito</span>
+      <span class="pm-delta">−5%</span>
+    </div>
+    <div class="pm-row negative">
+      <span class="pm-name">PayPal</span>
+      <span class="pm-delta">−20%</span>
+    </div>
   </div>
 </main>
+
+<!-- ============================================ -->
+<!-- MODAL: EDITAR META DEL MES -->
+<!-- ============================================ -->
+<div class="em-backdrop" id="emBackdrop"></div>
+<div class="em-sheet" id="emSheet">
+  <div class="em-handle"></div>
+  <div class="em-content">
+    <div class="em-header">
+      <div>
+        <div class="em-title">Editar meta del mes</div>
+        <div class="em-target-context" id="emTargetContext">Tu mes en curso · Mayo 2026</div>
+      </div>
+      <button class="em-close" onclick="closeEditMeta()">✕</button>
+    </div>
+
+    <div class="em-section-label">
+      Monto objetivo
+      <span class="em-current-pill" id="emCurrentPill">Actual: $3.000</span>
+    </div>
+    <div class="em-amount-wrap">
+      <input type="text" class="em-amount-input" id="emInput" value="$3.000"/>
+      <div class="em-quick-row">
+        <button class="em-quick-btn minus" onclick="adjustVendorMeta(-500)">−$500</button>
+        <button class="em-quick-btn minus" onclick="adjustVendorMeta(-100)">−$100</button>
+        <button class="em-quick-btn plus" onclick="adjustVendorMeta(100)">+$100</button>
+        <button class="em-quick-btn plus" onclick="adjustVendorMeta(500)">+$500</button>
+      </div>
+    </div>
+
+    <div class="em-section-label">Atajos por hito</div>
+    <div class="em-thresholds" id="emThresholds">
+      <!-- generado por JS según el rango -->
+    </div>
+
+    <div class="em-section-label">Impacto de la nueva meta</div>
+    <div class="em-preview">
+      <div class="em-preview-row">
+        <span class="em-preview-label">Diario necesario</span>
+        <span class="em-preview-value accent" id="emDailyNeed">$96/día</span>
+      </div>
+      <div class="em-preview-row">
+        <span class="em-preview-label">Progreso actual</span>
+        <span class="em-preview-value" id="emProgress">61.6%</span>
+      </div>
+      <div class="em-preview-row">
+        <span class="em-preview-label">Cobrarías al cumplir</span>
+        <span class="em-preview-value accent" id="emPay">$758</span>
+      </div>
+    </div>
+
+    <div class="em-buttons">
+      <button class="em-btn cancel" onclick="closeEditMeta()">Cancelar</button>
+      <button class="em-btn confirm" onclick="saveEditMeta()">Guardar meta</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============================================ -->
 <!-- DRAWER -->
@@ -2125,6 +3668,12 @@ function setRank(rank){
   
   // Re-render team page
   renderTeam(rank);
+
+  // Re-render Pagos page (si el usuario está en Pagos o cuando entre)
+  renderPagosPage();
+
+  // Re-render Metas page (idem)
+  renderMetasPage();
 }
 
 function renderStrikes(data){
@@ -2170,6 +3719,909 @@ function renderStrikes(data){
       </div>
     `).join('');
   }
+}
+
+// ============================================
+// PAGOS — wallet del vendedor
+// ============================================
+
+// Comisión por rango (Iron 20% / Gold 25% / Diamond 30% / Apex 35%)
+const RANK_COMMISSION = {
+  iron:    { pct: 20, name: 'Iron',    next: { code:'gold',    pct: 25, threshold: 1200 } },
+  gold:    { pct: 25, name: 'Gold',    next: { code:'diamond', pct: 30, threshold: 3000 } },
+  diamond: { pct: 30, name: 'Diamond', next: { code:'apex',    pct: 35, threshold: 6000 } },
+  apex:    { pct: 35, name: 'Apex',    next: null }
+};
+
+// Histórico de cobros mock por rango (los montos son los cobros, ya descontada comisión)
+const PAY_HISTORIC_BY_RANK = {
+  iron: [
+    { month:'Dic', amount:0 },
+    { month:'Ene', amount:0 },
+    { month:'Feb', amount:32 },
+    { month:'Mar', amount:48 },
+    { month:'Abr', amount:62 },
+    { month:'May', amount:84, current:true }
+  ],
+  gold: [
+    { month:'Dic', amount:380 },
+    { month:'Ene', amount:410 },
+    { month:'Feb', amount:445 },
+    { month:'Mar', amount:520, best:true },
+    { month:'Abr', amount:405 },
+    { month:'May', amount:462, current:true }
+  ],
+  diamond: [
+    { month:'Dic', amount:740 },
+    { month:'Ene', amount:820 },
+    { month:'Feb', amount:910 },
+    { month:'Mar', amount:1180, best:true },
+    { month:'Abr', amount:980 },
+    { month:'May', amount:1026, current:true }
+  ],
+  apex: [
+    { month:'Dic', amount:1840 },
+    { month:'Ene', amount:2210 },
+    { month:'Feb', amount:2470 },
+    { month:'Mar', amount:3120, best:true },
+    { month:'Abr', amount:2680 },
+    { month:'May', amount:2947, current:true }
+  ]
+};
+
+// Helper: parsear "$1.847" a 1847
+function parseMoney(str){
+  return parseInt(String(str).replace(/[^\d]/g,''), 10) || 0;
+}
+
+// Helper: formato "$1.847"
+function fmtMoney(n){
+  return '$' + Math.round(n).toLocaleString('es-AR');
+}
+
+// CountUp local (la app no tiene una global)
+function payCountUp(el, end, opts={}){
+  if(!el) return;
+  const duration = opts.duration || 1300;
+  const prefix = opts.prefix || '$';
+  const start = opts.start || 0;
+  const startTime = performance.now();
+  function step(now){
+    const t = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = Math.round(start + (end - start) * eased);
+    el.textContent = prefix + val.toLocaleString('es-AR');
+    if(t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function renderPagosPage(){
+  const data = DEMO_DATA[state.rank];
+  if(!data) return;
+  const rankInfo = RANK_COMMISSION[state.rank];
+
+  // ===== Datos base =====
+  const facturadoMes = parseMoney(data.mes.facturado);
+  const ventas = data.mes.ventas;
+  const comisionPct = rankInfo.pct;
+
+  // Ajuste por medios de pago (mix realista por rango — ranks más altos suelen
+  // cerrar con cripto, ranks bajos suelen pagar con tarjeta)
+  // Iron -3% (más tarjeta) · Gold +1% · Diamond +2% · Apex +3%
+  const AJUSTE_MEDIOS = { iron: -0.03, gold: 0.01, diamond: 0.02, apex: 0.03 };
+  const ajustePct = AJUSTE_MEDIOS[state.rank] || 0;
+  const facturadoNeto = Math.round(facturadoMes * (1 + ajustePct));
+
+  // Comisión calculada sobre el NETO
+  const comisionMonto = Math.round(facturadoNeto * comisionPct / 100);
+
+  // Multas y deuda — ambos $0 en demo (sin strikes al 4to, sin reembolsos)
+  const multas = 0;
+  const deuda = 0;
+
+  const cobroEstimado = comisionMonto - multas - deuda;
+  const facturadoHist = parseMoney(data.hist.facturado);
+
+  // Mes anterior demo (calculado para que diff tenga sentido)
+  const histArr = PAY_HISTORIC_BY_RANK[state.rank] || [];
+  const lastMonth = histArr[histArr.length - 2];
+  const lastMonthAmt = lastMonth ? lastMonth.amount : Math.round(cobroEstimado * 0.88);
+  const delta = cobroEstimado - lastMonthAmt;
+
+  // Día del mes (asumimos 12 de 30 como en el demo del líder)
+  const daysPassed = 12;
+  const daysInMonth = 30;
+  const projectedFacturado = Math.round((facturadoMes / daysPassed) * daysInMonth);
+  const projectedNeto = Math.round(projectedFacturado * (1 + ajustePct));
+  const projectedCobro = Math.round(projectedNeto * comisionPct / 100);
+
+  // Lifetime earnings = histórico facturado × comisión actual (aproximación)
+  const lifetimeEarnings = Math.round(facturadoHist * comisionPct / 100);
+
+  // ===== Hero =====
+  const phAmount = document.getElementById('phAmount');
+  if(phAmount) payCountUp(phAmount, cobroEstimado, { duration: 1400 });
+
+  // Trayecto
+  document.getElementById('phVentasCount').textContent = ventas + ' ventas';
+  document.getElementById('phFacturado').textContent = fmtMoney(facturadoMes);
+
+  // Ajuste de medios — mostrar en el chip operativo
+  const ajusteOp = document.getElementById('phAjusteOp');
+  if(ajusteOp){
+    const sign = ajustePct >= 0 ? '+' : '';
+    ajusteOp.textContent = sign + (ajustePct * 100).toFixed(1) + '% medios';
+  }
+  document.getElementById('phNeto').textContent = fmtMoney(facturadoNeto);
+
+  document.getElementById('phRangoOp').textContent = rankInfo.name + ' · ' + comisionPct + '%';
+  document.getElementById('phComision').textContent = fmtMoney(comisionMonto);
+
+  // Multas (negativo si > 0)
+  const phMultas = document.getElementById('phMultas');
+  phMultas.textContent = multas > 0 ? '−' + fmtMoney(multas) : '$0';
+  phMultas.classList.toggle('muted', multas === 0);
+
+  // Deuda (negativo si > 0)
+  const phDeuda = document.getElementById('phDeuda');
+  phDeuda.textContent = deuda > 0 ? '−' + fmtMoney(deuda) : '$0';
+  phDeuda.classList.toggle('muted', deuda === 0);
+
+  // Total grande con countup también
+  const phTotal = document.getElementById('phTotal');
+  if(phTotal) setTimeout(() => payCountUp(phTotal, cobroEstimado, { duration: 1100 }), 200);
+
+  // Comparativa
+  const phArrow = document.getElementById('phArrow');
+  const phDelta = document.getElementById('phDelta');
+  const phVs = document.getElementById('phVs');
+  const lastMonthName = lastMonth ? lastMonth.month : 'abr';
+  if(delta >= 0){
+    phArrow.textContent = '↑';
+    phArrow.className = 'ph-arrow up';
+    phDelta.className = 'ph-delta up';
+    phDelta.textContent = '+' + fmtMoney(Math.abs(delta));
+  } else {
+    phArrow.textContent = '↓';
+    phArrow.className = 'ph-arrow down';
+    phDelta.className = 'ph-delta down';
+    phDelta.textContent = '−' + fmtMoney(Math.abs(delta));
+  }
+  phVs.textContent = 'vs ' + lastMonthName.toLowerCase() + ' (' + fmtMoney(lastMonthAmt) + ')';
+
+  // Proyector
+  const phProjText = document.getElementById('phProjText');
+  if(phProjText){
+    phProjText.innerHTML = 'Si seguís este ritmo cerrás el mes facturando <strong>' + fmtMoney(projectedFacturado) + '</strong> · cobrarías <strong>' + fmtMoney(projectedCobro) + '</strong>';
+  }
+
+  // ===== Próximo rango =====
+  renderNextRankCard(data, rankInfo);
+
+  // ===== Histórico =====
+  renderPayHistoric();
+
+  // ===== Lifetime =====
+  const lifetimeEl = document.getElementById('lifetimeAmt');
+  if(lifetimeEl) setTimeout(() => payCountUp(lifetimeEl, lifetimeEarnings, { duration: 1100 }), 300);
+  document.getElementById('lifetimeSub').textContent = 'Sobre ' + fmtMoney(facturadoHist) + ' facturados desde tu primera venta';
+
+  // ===== Strikes pips =====
+  renderStrikePips(data.strikes);
+}
+
+function renderNextRankCard(data, rankInfo){
+  const card = document.getElementById('nextRankCard');
+  if(!card) return;
+
+  if(!rankInfo.next){
+    // Apex — tier máximo
+    card.className = 'next-rank-card';
+    card.innerHTML = `
+      <div class="nrc-apex-locked">
+        <div class="nrc-icon r-apex" style="margin:0 auto 12px;">👑</div>
+        <div class="nrc-title"><strong>Sos tier máximo BBI</strong></div>
+        <div class="nrc-detail" style="margin-top:6px;">Mantenete sobre <strong>$6.000</strong> de promedio para conservar Apex · 35% es la comisión más alta</div>
+      </div>
+    `;
+    return;
+  }
+
+  const promedio = data.promHistorico;
+  const target = rankInfo.next.threshold;
+  const remaining = Math.max(0, target - promedio);
+  const pct = Math.min(100, (promedio / target) * 100);
+  const isNear = pct >= 75;
+  const nextEmoji = { gold:'🥇', diamond:'💎', apex:'👑' }[rankInfo.next.code] || '🎯';
+  const nextName = { gold:'Gold', diamond:'Diamond', apex:'Apex' }[rankInfo.next.code] || rankInfo.next.code;
+
+  card.className = 'next-rank-card' + (isNear ? ' is-near' : '');
+  card.innerHTML = `
+    <div class="nrc-top">
+      <div class="nrc-icon r-${rankInfo.next.code}">${nextEmoji}</div>
+      <div class="nrc-info">
+        <div class="nrc-label">Si subís a</div>
+        <div class="nrc-title">Rango <strong>${nextName}</strong> · tu comisión sube</div>
+      </div>
+      <div class="nrc-comm-up">
+        <div class="nrc-comm-from">${rankInfo.pct}% →</div>
+        <div class="nrc-comm-to">${rankInfo.next.pct}%</div>
+      </div>
+    </div>
+    <div class="nrc-progress-row">
+      <div class="nrc-progress-track">
+        <div class="nrc-progress-fill" data-pct="${pct.toFixed(1)}"></div>
+      </div>
+      <div class="nrc-progress-pct">${pct.toFixed(0)}%</div>
+    </div>
+    <div class="nrc-detail">
+      <span>Tu promedio: <strong>${fmtMoney(promedio)}</strong> / ${fmtMoney(target)}</span>
+      <span>${remaining > 0 ? 'Faltan <strong>' + fmtMoney(remaining) + '</strong>' : '<span class="nrc-streak">🔥 listo para subir</span>'}</span>
+    </div>
+  `;
+
+  // Animar barra
+  requestAnimationFrame(() => {
+    const fill = card.querySelector('.nrc-progress-fill');
+    if(fill) fill.style.width = fill.dataset.pct + '%';
+  });
+}
+
+function renderPayHistoric(){
+  const container = document.getElementById('payhBars');
+  if(!container) return;
+  const histArr = PAY_HISTORIC_BY_RANK[state.rank] || [];
+  if(histArr.length === 0){
+    container.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:11px;color:var(--text-faint);padding:20px;">Sin histórico todavía · empezá tu primera venta</div>';
+    return;
+  }
+  const maxVal = Math.max(...histArr.map(h => h.amount), 1);
+  container.innerHTML = histArr.map(h => {
+    const heightPct = (h.amount / maxVal) * 100;
+    let cls = 'normal';
+    if(h.current) cls = 'current';
+    else if(h.best) cls = 'best';
+    return `
+      <div class="payh-bar-wrap">
+        <div class="payh-bar ${cls}" data-h="${heightPct.toFixed(1)}">
+          ${h.current ? `<span class="payh-bar-amt">${fmtMoney(h.amount)}</span>` : ''}
+        </div>
+        <div class="payh-bar-month ${h.current?'current':''}">${h.month}</div>
+      </div>
+    `;
+  }).join('');
+
+  // Update best label
+  const best = histArr.find(h => h.best);
+  if(best){
+    document.getElementById('payhBest').innerHTML = 'Mejor: <strong>' + fmtMoney(best.amount) + '</strong> (' + best.month.toLowerCase() + ')';
+  }
+
+  // Narrativa según rango
+  const narrative = document.getElementById('payhNarrative');
+  if(narrative){
+    const data = DEMO_DATA[state.rank];
+    const monthsAbove = data.monthsAbove || 0;
+    if(state.rank === 'apex'){
+      narrative.innerHTML = `Llevás <strong>${monthsAbove} meses consecutivos</strong> en Apex · tier máximo BBI`;
+    } else {
+      const next = RANK_COMMISSION[state.rank].next;
+      const nextName = { gold:'Gold', diamond:'Diamond', apex:'Apex' }[next.code];
+      narrative.innerHTML = monthsAbove > 0
+        ? `Llevás <strong>${monthsAbove} mes${monthsAbove>1?'es':''} consecutivo${monthsAbove>1?'s':''}</strong> en ${data.name} · acercándote a ${nextName}`
+        : `Recién entraste a <strong>${data.name}</strong> · sumando hacia ${nextName}`;
+    }
+  }
+
+  // Animar alturas
+  requestAnimationFrame(() => {
+    container.querySelectorAll('.payh-bar').forEach(bar => {
+      bar.style.height = bar.dataset.h + '%';
+    });
+  });
+}
+
+function renderStrikePips(count){
+  const pipsContainer = document.getElementById('strikePips');
+  const chip = document.getElementById('strikeChip');
+  const fines = document.getElementById('finesCard');
+  if(!pipsContainer || !chip || !fines) return;
+
+  // Pips visuales (4 dots, los activos rellenos)
+  let pipsHtml = '';
+  for(let i=0; i<4; i++){
+    pipsHtml += `<div class="scc-pip ${i < count ? 'active' : ''}"></div>`;
+  }
+  pipsContainer.innerHTML = pipsHtml;
+
+  // Texto chip
+  const strikeText = document.getElementById('strikeText');
+  if(strikeText){
+    if(count === 0){
+      strikeText.innerHTML = 'Sin strikes este mes · perfecto ✓';
+      chip.style.background = 'rgba(61,214,140,0.06)';
+      chip.style.borderColor = 'rgba(61,214,140,0.22)';
+      const icon = chip.querySelector('.scc-icon');
+      if(icon){ icon.textContent = '✓'; icon.style.color = 'var(--success)'; }
+    } else if(count >= 4){
+      strikeText.innerHTML = `<strong>4 strikes alcanzado</strong> · multa generada automáticamente`;
+      chip.style.background = 'rgba(255,59,71,0.08)';
+      chip.style.borderColor = 'rgba(255,59,71,0.3)';
+    } else {
+      strikeText.innerHTML = `Tenés <strong>${count} strike${count>1?'s':''}</strong> este mes · al 4to genera multa automática`;
+    }
+  }
+
+  // Fines card
+  if(count >= 4){
+    fines.className = 'fines-card warn-state';
+    fines.querySelector('.fc-icon').className = 'fc-icon warn';
+    fines.querySelector('.fc-icon').textContent = '!';
+    fines.querySelector('.fc-title').textContent = 'Multa pendiente';
+    fines.querySelector('.fc-sub').textContent = 'Hablá con tu líder para regularizar el mes';
+    const amt = fines.querySelector('.fc-amount');
+    amt.className = 'fc-amount warn';
+    amt.textContent = '$50';
+  } else {
+    fines.className = 'fines-card clean';
+    fines.querySelector('.fc-icon').className = 'fc-icon clean';
+    fines.querySelector('.fc-icon').textContent = '✓';
+    fines.querySelector('.fc-title').textContent = 'Sin multas pendientes';
+    fines.querySelector('.fc-sub').textContent = 'Las multas se generan al 4to strike del mes';
+    const amt = fines.querySelector('.fc-amount');
+    amt.className = 'fc-amount success';
+    amt.textContent = '$0';
+  }
+}
+
+// ============================================
+// METAS — ambición personal del vendedor
+// ============================================
+
+// Datos demo de rankings por rango. Cada rango tiene:
+// - meta sugerida del mes
+// - próximo arriba en el equipo (Hyenas en demo)
+// - tu posición y entorno en el ranking BBI global
+// - hitos pendientes / rotos
+// - streak actual
+const METAS_BY_RANK = {
+  iron: {
+    monthGoal: 1200,                       // subir a Gold
+    bestStreak: 5,
+    currentStreak: 2,
+    bestStreakMonth: 'abril',
+    team: {
+      teamName: 'Hyenas',
+      teamEmoji: '🦴',
+      myPos: 18,
+      teamSize: 18,
+      nextUp: { name:'Camila Suárez', rank:'iron', icon:'⚔️', amount:580 }
+    },
+    bbi: {
+      myPos: 28,
+      totalCount: 42,
+      nextUp: { name:'Federico Aldao', rank:'iron', icon:'⚔️', amount:620 }
+    },
+    hitos: [
+      { target:1000, label:'Primera vez +$1k mensual', current:420, reward:'Logro · $1.000 total' },
+      { target:3000, label:'Hito $3k mensual', current:420, reward:'+$20 USD para tu líder' }
+    ]
+  },
+  gold: {
+    monthGoal: 3000,                       // subir a Diamond / romper hito $3k
+    bestStreak: 14,
+    currentStreak: 6,
+    bestStreakMonth: 'marzo',
+    team: {
+      teamName: 'Hyenas',
+      teamEmoji: '🦴',
+      myPos: 7,
+      teamSize: 18,
+      nextUp: { name:'Lucia Mendez', rank:'gold', icon:'🥇', amount:1940 }
+    },
+    bbi: {
+      myPos: 13,
+      totalCount: 42,
+      nextUp: { name:'Pedro Garcia', rank:'gold', icon:'🥇', amount:2180 }
+    },
+    hitos: [
+      { target:3000, label:'Primer hito $3k mensual', current:1847, reward:'Tu líder cobra +$20 USD · vos rompés tope' },
+      { target:5000, label:'Hito $5k mensual', current:1847, reward:'+$50 USD para tu líder' }
+    ]
+  },
+  diamond: {
+    monthGoal: 6000,                       // subir a Apex
+    bestStreak: 22,
+    currentStreak: 11,
+    bestStreakMonth: 'febrero',
+    team: {
+      teamName: 'Hyenas',
+      teamEmoji: '🦴',
+      myPos: 3,
+      teamSize: 18,
+      nextUp: { name:'Sofía Ramírez', rank:'diamond', icon:'💎', amount:5180 }
+    },
+    bbi: {
+      myPos: 5,
+      totalCount: 42,
+      nextUp: { name:'Joaquín Méndez', rank:'diamond', icon:'💎', amount:4760 }
+    },
+    hitos: [
+      { target:5000, label:'Hito $5k mensual', current:3420, reward:'+$50 USD para tu líder' },
+      { target:7000, label:'Hito $7k mensual', current:3420, reward:'+$100 USD para tu líder' }
+    ]
+  },
+  apex: {
+    monthGoal: 10000,                      // record histórico personal
+    bestStreak: 28,
+    currentStreak: 21,
+    bestStreakMonth: 'enero',
+    team: {
+      teamName: 'Hyenas',
+      teamEmoji: '🦴',
+      myPos: 2,
+      teamSize: 18,
+      nextUp: { name:'Nahuel Basaure', rank:'apex', icon:'👑', amount:18611, isLeader:true }
+    },
+    bbi: {
+      myPos: 2,
+      totalCount: 42,
+      nextUp: { name:'Nahuel Basaure', rank:'apex', icon:'👑', amount:18611, isLeader:true }
+    },
+    hitos: [
+      { target:10000, label:'Hito $10k mensual', current:8420, reward:'+$200 USD para tu líder · récord élite' }
+    ]
+  }
+};
+
+function renderMetasPage(){
+  const data = DEMO_DATA[state.rank];
+  const meta = METAS_BY_RANK[state.rank];
+  if(!data || !meta) return;
+
+  const facturadoMes = parseMoney(data.mes.facturado);
+  const target = meta.monthGoal;
+  const pct = Math.min(100, (facturadoMes / target) * 100);
+  const remaining = Math.max(0, target - facturadoMes);
+
+  // Datos temporales (mismo demo del líder: día 12 de 30)
+  const daysPassed = 12;
+  const daysInMonth = 30;
+  const daysRemaining = daysInMonth - daysPassed;
+  const dailyNeed = Math.max(0, Math.round(remaining / daysRemaining));
+  const projected = Math.round((facturadoMes / daysPassed) * daysInMonth);
+
+  // ===== Hero =====
+  const metaCurrentEl = document.getElementById('metaCurrentVal');
+  if(metaCurrentEl) payCountUp(metaCurrentEl, facturadoMes, { duration: 1300 });
+  document.getElementById('metaTargetVal').textContent = fmtMoney(target);
+
+  const metaBar = document.getElementById('metaBar');
+  if(metaBar){
+    setTimeout(() => { metaBar.style.width = pct + '%'; }, 100);
+  }
+
+  document.getElementById('metaTime').textContent = daysRemaining + ' días';
+  document.getElementById('metaDailyNeed').textContent = dailyNeed === 0 ? '✓ ya' : fmtMoney(dailyNeed) + '/día';
+  document.getElementById('metaProjection').textContent = projected >= 1000 ? '$' + (projected/1000).toFixed(1) + 'k' : fmtMoney(projected);
+
+  // Narrativa
+  const emojiEl = document.getElementById('metaEmoji');
+  const narrativeEl = document.getElementById('metaNarrative');
+  if(emojiEl && narrativeEl){
+    let emoji, html;
+    if(pct >= 100){
+      emoji = '🎯';
+      html = '<strong>Meta cumplida</strong> · ahora rompé tu récord histórico personal.';
+    } else if(pct >= 85){
+      emoji = '🔥';
+      html = '<strong>Casi ahí</strong> · faltan ' + fmtMoney(remaining) + ', un último empujón.';
+    } else if(pct >= 60){
+      emoji = '🚀';
+      html = '<strong>Recta final</strong> · proyección $' + (projected/1000).toFixed(1) + 'k. Mantené el ritmo.';
+    } else if(pct >= 30){
+      emoji = '📈';
+      html = '<strong>Buen ritmo</strong> · si seguís así cerrás en $' + (projected/1000).toFixed(1) + 'k.';
+    } else if(pct >= 5){
+      emoji = '🌱';
+      html = '<strong>Empezando</strong> · diario necesario ' + fmtMoney(dailyNeed) + '. Hay tiempo.';
+    } else {
+      emoji = '⏰';
+      html = '<strong>Mes recién arranca</strong> · meta de ' + fmtMoney(target) + '. Cargá tu primera venta.';
+    }
+    emojiEl.textContent = emoji;
+    narrativeEl.innerHTML = html;
+  }
+
+  // ===== Pasá al próximo · equipo =====
+  renderPassNext('passNextTeam', 'team', meta, data, facturadoMes);
+  renderPassNext('passNextBBI', 'bbi', meta, data, facturadoMes);
+
+  // ===== Hitos =====
+  renderHitoList(meta, facturadoMes);
+
+  // ===== Streak =====
+  const streakValEl = document.getElementById('streakValue');
+  const streakSubEl = document.getElementById('streakSub');
+  if(streakValEl){
+    streakValEl.innerHTML = '<strong>' + meta.currentStreak + '</strong> días con venta';
+  }
+  if(streakSubEl){
+    streakSubEl.textContent = 'Tu mejor racha: ' + meta.bestStreak + ' días (' + meta.bestStreakMonth + ')';
+  }
+}
+
+function renderPassNext(elId, kind, meta, vendorData, myAmount){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  const block = kind === 'team' ? meta.team : meta.bbi;
+  const next = block.nextUp;
+  const myName = 'Vos';
+  const myRankIcon = vendorData.icon;
+  const myRankName = vendorData.name;
+
+  const remaining = Math.max(0, next.amount - myAmount);
+  const isPassed = myAmount >= next.amount;
+  const pct = next.amount > 0 ? Math.min(100, (myAmount / next.amount) * 100) : 0;
+  const isNear = pct >= 75;
+
+  // Position label
+  let positionLabel = '';
+  if(kind === 'team'){
+    positionLabel = '#' + block.myPos + ' de ' + block.teamSize + ' · ' + block.teamEmoji + ' ' + block.teamName;
+  } else {
+    positionLabel = '#' + block.myPos + ' de ' + block.totalCount + ' BBI Company';
+  }
+
+  // Label superior
+  const sectionEmoji = kind === 'team' ? '🦴' : '🌎';
+  const sectionLabel = kind === 'team' ? 'Próximo en tu equipo' : 'Próximo en BBI';
+
+  // Gap text
+  let gapHtml;
+  if(isPassed){
+    gapHtml = `
+      <div class="pn-gap win">
+        <span class="pn-gap-icon">✓</span>
+        <span class="pn-gap-text">Le sacaste ventaja a ${next.name.split(' ')[0]}. ${kind === 'team' ? 'Subiste en tu equipo' : 'Subiste en BBI'}.</span>
+      </div>
+    `;
+  } else {
+    const remPct = pct.toFixed(0);
+    gapHtml = `
+      <div class="pn-gap">
+        <span class="pn-gap-icon">📍</span>
+        <span class="pn-gap-text">Faltan <strong>${fmtMoney(remaining)}</strong> para pasar a ${next.name.split(' ')[0]} · vas <strong>${remPct}%</strong> del camino</span>
+      </div>
+    `;
+  }
+
+  el.className = 'pass-next' + (isNear && !isPassed ? ' is-near' : '');
+  el.innerHTML = `
+    <div class="pn-label-row">
+      <span class="pn-label ${kind}"><span class="pn-emoji">${sectionEmoji}</span> ${sectionLabel}</span>
+      <span class="pn-position">${positionLabel}</span>
+    </div>
+    <div class="pn-race">
+      <div class="pn-card you">
+        <span class="pn-card-tag">VOS</span>
+        <div class="pn-card-name">${myName}</div>
+        <div class="pn-card-rank">${myRankIcon} ${myRankName}</div>
+        <div class="pn-card-amt">${fmtMoney(myAmount)}</div>
+      </div>
+      <span class="pn-vs">vs</span>
+      <div class="pn-card">
+        <span class="pn-card-tag">${isPassed ? 'PASADO' : '#' + (block.myPos - 1)}</span>
+        <div class="pn-card-name">${next.name}${next.isLeader ? ' 👑' : ''}</div>
+        <div class="pn-card-rank">${next.icon} ${next.rank.charAt(0).toUpperCase() + next.rank.slice(1)}</div>
+        <div class="pn-card-amt">${fmtMoney(next.amount)}</div>
+      </div>
+    </div>
+    ${gapHtml}
+  `;
+}
+
+function renderHitoList(meta, currentAmount){
+  const list = document.getElementById('hitoList');
+  if(!list) return;
+  if(!meta.hitos || meta.hitos.length === 0){
+    list.innerHTML = '<div style="text-align:center;font-size:11px;color:var(--text-faint);padding:14px;">Sin hitos disponibles · ya rompiste todos los hitos lifetime</div>';
+    return;
+  }
+
+  // Datos contextuales del vendedor para calcular premios
+  const data = DEMO_DATA[state.rank];
+  const rankInfo = RANK_COMMISSION[state.rank];
+  const lifetimeAmount = parseMoney(data.hist.facturado);
+  const monthsActive = (state.rank === 'iron') ? 1 : (state.rank === 'gold' ? 13 : (state.rank === 'diamond' ? 14 : 22));
+  const promHistorico = data.promHistorico;
+  const ajusteMedios = ({iron:-0.03, gold:0.01, diamond:0.02, apex:0.03})[state.rank] || 0;
+
+  // Logros de "$X total" lifetime — para detectar si el hito desbloquea uno
+  const TOTAL_THRESHOLDS = [
+    { amt:1000,   key:'total_1k',   icon:'💰', name:'$1.000 total',   rarity:'common' },
+    { amt:3000,   key:'total_3k',   icon:'💰', name:'$3.000 total',   rarity:'rare' },
+    { amt:5000,   key:'total_5k',   icon:'💰', name:'$5.000 total',   rarity:'rare' },
+    { amt:10000,  key:'total_10k',  icon:'💎', name:'$10.000 total',  rarity:'epic' },
+    { amt:20000,  key:'total_20k',  icon:'💎', name:'$20.000 total',  rarity:'epic' },
+    { amt:50000,  key:'total_50k',  icon:'🏆', name:'$50.000 total',  rarity:'legendary' },
+    { amt:100000, key:'total_100k', icon:'🏆', name:'$100.000 total', rarity:'legendary' },
+    { amt:150000, key:'total_150k', icon:'👑', name:'$150.000 total', rarity:'legendary' },
+    { amt:200000, key:'total_200k', icon:'👑', name:'$200.000 total', rarity:'legendary' }
+  ];
+
+  // Calcular rewards concretos por hito
+  function calculateRewards(target){
+    const rewards = [];
+
+    // 1. ECONÓMICO — diferencia de comisión entre cobro actual y cobro al hito
+    const actualNeto = Math.round(currentAmount * (1 + ajusteMedios));
+    const actualComm = Math.round(actualNeto * rankInfo.pct / 100);
+    const hitoNeto = Math.round(target * (1 + ajusteMedios));
+    const hitoComm = Math.round(hitoNeto * rankInfo.pct / 100);
+    const extra = hitoComm - actualComm;
+    if(extra > 0){
+      rewards.push({
+        icon: '💰',
+        text: '<strong class="success">+' + fmtMoney(extra) + '</strong> de comisión extra al cierre del mes'
+      });
+    }
+
+    // 2. LOGRO LIFETIME — si lifetime + (target - currentAmount) cruza un threshold
+    const lifetimeAlHito = lifetimeAmount + (target - currentAmount);
+    const newAchievement = TOTAL_THRESHOLDS.find(t =>
+      lifetimeAmount < t.amt && lifetimeAlHito >= t.amt
+    );
+    if(newAchievement){
+      rewards.push({
+        icon: newAchievement.icon,
+        text: 'Logro <strong>"' + newAchievement.name + '"</strong> desbloqueado <span class="hito-reward-rarity r-' + newAchievement.rarity + '">' + (newAchievement.rarity === 'common' ? 'común' : newAchievement.rarity === 'rare' ? 'raro' : newAchievement.rarity === 'epic' ? 'épico' : 'legendario') + '</span>'
+      });
+    }
+
+    // 3. RANGO — si el hito posibilita ascender de rango (basado en promedio)
+    if(rankInfo.next){
+      const newProm = Math.round((promHistorico * monthsActive + target) / (monthsActive + 1));
+      const targetPromedio = rankInfo.next.threshold;
+      if(newProm >= targetPromedio){
+        rewards.push({
+          icon: '⬆️',
+          text: 'Ascenso a <strong>' + rankInfo.next.code.charAt(0).toUpperCase() + rankInfo.next.code.slice(1) + '</strong> · comisión ' + rankInfo.pct + '% → <strong class="success">' + rankInfo.next.pct + '%</strong>'
+        });
+      } else if(newProm >= targetPromedio * 0.85){
+        rewards.push({
+          icon: '🚀',
+          text: 'Tu promedio sube a <strong>' + fmtMoney(newProm) + '</strong> · te acerca fuerte a ' + rankInfo.next.code.charAt(0).toUpperCase() + rankInfo.next.code.slice(1)
+        });
+      }
+    }
+
+    // 4. RECONOCIMIENTO — top BBI o récord personal
+    const isRecord = target > lifetimeAmount / Math.max(monthsActive, 1) * 1.4; // 40% sobre tu promedio
+    if(target >= 5000 && state.rank !== 'apex'){
+      rewards.push({
+        icon: '🏆',
+        text: 'Probable salto al <strong>top 10 BBI Company</strong>'
+      });
+    } else if(state.rank === 'apex' && target >= 10000){
+      rewards.push({
+        icon: '🥇',
+        text: '<strong>Top 3 BBI</strong> · récord élite del mes'
+      });
+    } else if(isRecord && rewards.length < 3){
+      rewards.push({
+        icon: '🎯',
+        text: 'Sería tu <strong>mejor mes histórico</strong>'
+      });
+    }
+
+    return rewards.slice(0, 3); // máximo 3 rewards visibles
+  }
+
+  list.innerHTML = meta.hitos.map(h => {
+    const pct = Math.min(100, (currentAmount / h.target) * 100);
+    const isUnlocked = currentAmount >= h.target;
+    const isNear = !isUnlocked && pct >= 80;
+    let cls = '';
+    if(isUnlocked) cls = 'unlocked';
+    else if(isNear) cls = 'is-near';
+
+    const remaining = Math.max(0, h.target - currentAmount);
+    let statusText;
+    if(isUnlocked){
+      statusText = '✓ Roto';
+    } else {
+      statusText = pct.toFixed(0) + '%';
+    }
+
+    const rewards = calculateRewards(h.target);
+
+    let rewardsHtml = '';
+    if(!isUnlocked && rewards.length > 0){
+      rewardsHtml = `
+        <div class="hito-rewards">
+          <div class="hito-rewards-label">Tu premio si lo rompés</div>
+          ${rewards.map(r => `
+            <div class="hito-reward-row">
+              <span class="hito-reward-icon">${r.icon}</span>
+              <span class="hito-reward-text">${r.text}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if(isUnlocked){
+      rewardsHtml = `
+        <div class="hito-rewards" style="background:rgba(61,214,140,0.06);border-color:rgba(61,214,140,0.2);">
+          <div class="hito-rewards-label" style="color:var(--success);">✓ Hito desbloqueado este mes</div>
+          <div class="hito-reward-row">
+            <span class="hito-reward-icon">🎉</span>
+            <span class="hito-reward-text">Premios cobrados al cierre del mes</span>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="hito-item ${cls}">
+        <div class="hito-row">
+          <div class="hito-icon">🎯</div>
+          <div class="hito-info">
+            <div class="hito-target">${h.label}</div>
+            <div class="hito-title">Llegá a ${fmtMoney(h.target)} este mes</div>
+          </div>
+          <div class="hito-status">${statusText}</div>
+        </div>
+        ${rewardsHtml}
+        <div class="hito-progress">
+          <div class="hito-progress-fill" data-pct="${pct.toFixed(1)}"></div>
+        </div>
+        <div class="hito-progress-bottom">
+          <span>${isUnlocked ? '<strong>Hito completado</strong>' : 'Faltan <strong>' + fmtMoney(remaining) + '</strong>'}</span>
+          <span>${fmtMoney(currentAmount)} / ${fmtMoney(h.target)}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Animar barras
+  requestAnimationFrame(() => {
+    list.querySelectorAll('.hito-progress-fill').forEach(bar => {
+      bar.style.width = bar.dataset.pct + '%';
+    });
+  });
+}
+
+// ============================================
+// EDITAR META DEL MES — modal del vendedor
+// ============================================
+let editVendorMeta = null; // valor en edición
+let editVendorMetaCurrent = null; // valor original
+
+function openEditMeta(){
+  const data = DEMO_DATA[state.rank];
+  const meta = METAS_BY_RANK[state.rank];
+  if(!data || !meta) return;
+
+  editVendorMeta = meta.monthGoal;
+  editVendorMetaCurrent = meta.monthGoal;
+  updateEditMetaUI();
+
+  document.getElementById('emBackdrop').classList.add('open');
+  document.getElementById('emSheet').classList.add('open');
+}
+
+function closeEditMeta(){
+  document.getElementById('emBackdrop').classList.remove('open');
+  document.getElementById('emSheet').classList.remove('open');
+}
+
+function adjustVendorMeta(delta){
+  editVendorMeta = Math.max(100, editVendorMeta + delta);
+  updateEditMetaUI();
+}
+
+function setVendorMeta(value){
+  editVendorMeta = value;
+  updateEditMetaUI();
+}
+
+function parseVendorMetaInput(){
+  const raw = document.getElementById('emInput').value.replace(/[^\d]/g,'');
+  const num = parseInt(raw, 10);
+  if(!isNaN(num) && num > 0){
+    editVendorMeta = num;
+    updateEditMetaUI();
+  }
+}
+
+function updateEditMetaUI(){
+  // Input
+  document.getElementById('emInput').value = '$' + editVendorMeta.toLocaleString('es-AR');
+  document.getElementById('emCurrentPill').textContent = 'Actual: $' + editVendorMetaCurrent.toLocaleString('es-AR');
+
+  // Render thresholds según rango
+  renderEditThresholds();
+
+  // Preview
+  const data = DEMO_DATA[state.rank];
+  const rankInfo = RANK_COMMISSION[state.rank];
+  const facturadoMes = parseMoney(data.mes.facturado);
+  const ajusteMedios = ({iron:-0.03, gold:0.01, diamond:0.02, apex:0.03})[state.rank] || 0;
+  const daysRemaining = 18; // demo: día 12 de 30
+  const remaining = Math.max(0, editVendorMeta - facturadoMes);
+  const dailyNeed = Math.round(remaining / daysRemaining);
+  const pct = Math.min(999, (facturadoMes / editVendorMeta) * 100);
+  const cobroAlCumplir = Math.round(editVendorMeta * (1 + ajusteMedios) * rankInfo.pct / 100);
+
+  document.getElementById('emDailyNeed').textContent = dailyNeed > 0 ? '$' + dailyNeed.toLocaleString('es-AR') + '/día' : '✓ Ya superada';
+  document.getElementById('emProgress').textContent = pct.toFixed(1) + '%';
+  document.getElementById('emPay').textContent = fmtMoney(cobroAlCumplir);
+
+  // Resaltar threshold relevante
+  document.querySelectorAll('.em-thresh-row').forEach(r => {
+    const v = parseInt(r.dataset.value, 10);
+    r.classList.toggle('is-target', v === editVendorMeta);
+  });
+}
+
+function renderEditThresholds(){
+  const container = document.getElementById('emThresholds');
+  if(!container) return;
+  const data = DEMO_DATA[state.rank];
+  const rankInfo = RANK_COMMISSION[state.rank];
+
+  // Atajos relevantes según rango
+  const thresholds = [];
+  // Mes pasado (siempre disponible si hay histórico)
+  const histArr = PAY_HISTORIC_BY_RANK[state.rank] || [];
+  const lastMonth = histArr[histArr.length - 2];
+  if(lastMonth){
+    // Convertir cobro de mes pasado a facturado equivalente
+    const lastFacturado = Math.round(lastMonth.amount / (rankInfo.pct / 100) / (1 + (({iron:-0.03,gold:0.01,diamond:0.02,apex:0.03})[state.rank] || 0)));
+    thresholds.push({
+      icon:'📅',
+      name:'Igualar mes pasado',
+      meta: lastMonth.month + ' facturó · base sólida',
+      value: lastFacturado
+    });
+  }
+  // Hitos $3k, $5k, $7k, $10k según corresponda
+  if(state.rank === 'iron'){
+    thresholds.push({ icon:'🥇', name:'Hito $1.000 mensual', meta:'Tu primer +$1k mensual', value:1000 });
+    thresholds.push({ icon:'🎯', name:'Hito $3.000 mensual', meta:'Despegue · saltás a Gold', value:3000 });
+  } else if(state.rank === 'gold'){
+    thresholds.push({ icon:'🎯', name:'Hito $3.000 mensual', meta:'Próximo umbral · podés ascender', value:3000 });
+    thresholds.push({ icon:'💎', name:'Hito $5.000 mensual', meta:'Salto fuerte hacia Diamond', value:5000 });
+  } else if(state.rank === 'diamond'){
+    thresholds.push({ icon:'💎', name:'Hito $5.000 mensual', meta:'Tu nivel · sostener Diamond', value:5000 });
+    thresholds.push({ icon:'👑', name:'Hito $7.000 mensual', meta:'Cerca de Apex', value:7000 });
+    thresholds.push({ icon:'🏆', name:'Hito $10.000 mensual', meta:'Récord · top BBI', value:10000 });
+  } else if(state.rank === 'apex'){
+    thresholds.push({ icon:'👑', name:'Mantener Apex', meta:'$6k mínimo · zona segura', value:6000 });
+    thresholds.push({ icon:'🏆', name:'Hito $10.000 mensual', meta:'Récord élite mensual', value:10000 });
+    thresholds.push({ icon:'🌟', name:'Mejor mes personal', meta:'Tu récord histórico', value:Math.max(10000, parseMoney(data.mes.facturado) * 2) });
+  }
+
+  container.innerHTML = thresholds.map(t => `
+    <div class="em-thresh-row" data-value="${t.value}" onclick="setVendorMeta(${t.value})">
+      <span class="em-thresh-icon">${t.icon}</span>
+      <div class="em-thresh-info">
+        <div class="em-thresh-name">${t.name}</div>
+        <div class="em-thresh-meta">${t.meta}</div>
+      </div>
+      <span class="em-thresh-amt">${fmtMoney(t.value)}</span>
+    </div>
+  `).join('');
+}
+
+function saveEditMeta(){
+  // Update meta in METAS_BY_RANK
+  METAS_BY_RANK[state.rank].monthGoal = editVendorMeta;
+  closeEditMeta();
+  showToast('Meta actualizada · ' + fmtMoney(editVendorMeta));
+  // Re-render
+  renderMetasPage();
 }
 
 // ===== ACHIEVEMENTS RENDER =====
@@ -2499,6 +4951,16 @@ function navTo(target){
     state.currentCelebIdx = 0;
     setTimeout(() => showCelebration(), 300);
   }
+
+  // Render Pagos cuando se entra a la sección
+  if(target === 'pagos'){
+    setTimeout(() => renderPagosPage(), 50);
+  }
+
+  // Render Metas cuando se entra a la sección
+  if(target === 'metas'){
+    setTimeout(() => renderMetasPage(), 50);
+  }
 }
 
 // ===== DRAWER =====
@@ -2681,6 +5143,22 @@ function bindEvents(){
   });
   
   document.getElementById('celebSkip').addEventListener('click', closeCelebration);
+
+  // Modal Editar Meta
+  const emBackdrop = document.getElementById('emBackdrop');
+  if(emBackdrop) emBackdrop.addEventListener('click', closeEditMeta);
+  const emInput = document.getElementById('emInput');
+  if(emInput){
+    emInput.addEventListener('input', parseVendorMetaInput);
+    emInput.addEventListener('focus', function(){
+      this.value = editVendorMeta != null ? editVendorMeta.toString() : '';
+      this.select();
+    });
+    emInput.addEventListener('blur', function(){
+      parseVendorMetaInput();
+      updateEditMetaUI();
+    });
+  }
 }
 
 // ===== START =====
